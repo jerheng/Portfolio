@@ -60,8 +60,8 @@
 <script setup>
 import fallbackLogo from '../assets/logo.png'
 
-const logoFiles = import.meta.glob('../assets/logos/*', { eager: true, as: 'url' })
-const imageFiles = import.meta.glob('../assets/img/*', { eager: true, as: 'url' })
+const logoFiles = import.meta.glob('../assets/logos/*', { eager: true, query: '?url', import: 'default' })
+const imageFiles = import.meta.glob('../assets/img/*', { eager: true, query: '?url', import: 'default' })
 
 const getLogoUrl = (fileName) => {
   return logoFiles[`../assets/logos/${fileName}`] || fallbackLogo
